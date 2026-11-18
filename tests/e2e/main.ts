@@ -1,0 +1,14 @@
+import { createApp, h } from 'vue';
+
+import AllFieldsDemo from '../../examples/AllFieldsDemo.vue';
+import InlineLayoutDemo from '../../examples/InlineLayoutDemo.vue';
+import LeftLayoutDemo from '../../examples/LeftLayoutDemo.vue';
+
+createApp({
+  render: () =>
+    h('div', { class: 'form-e2e' }, [
+      h('section', { 'data-demo': 'all' }, [h(AllFieldsDemo)]),
+      h('section', { 'data-demo': 'left' }, [h(LeftLayoutDemo)]),
+      h('section', { 'data-demo': 'inline' }, [h(InlineLayoutDemo)]),
+    ]),
+}).mount('#app');

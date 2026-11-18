@@ -1,0 +1,12 @@
+{
+  "meta.title": "Form",
+  "meta.description": "Form container that unifies field layout and label placement with top, left and inline layouts.",
+  "props.labelPosition": "Label position: top, left or inline.",
+  "props.labelWidth": "Label width for the left layout (numbers are px).",
+  "props.labelAlign": "Label alignment.",
+  "events.submit": "Emitted on submit; the default navigation is prevented.",
+  "slots.default": "Form fields.",
+  "examples.AllFieldsDemo": "All field types",
+  "examples.LeftLayoutDemo": "Left label layout",
+  "examples.InlineLayoutDemo": "Inline layout"
+}

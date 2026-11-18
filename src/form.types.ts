@@ -1,0 +1,31 @@
+import type { FormLabelAlign, FormLabelPosition } from '@uilo/kit-config';
+
+/** 表单容器属性。 */
+export interface Props {
+  /**
+   * 标签位置：上下、左右或行内。
+   * @default 'top'
+   * @en Label position: top, left or inline.
+   */
+  labelPosition?: FormLabelPosition;
+  /** 左右布局时的标签宽度（数字按 px）。 */
+  labelWidth?: string | number;
+  /**
+   * 标签对齐方式。
+   * @default 'right'
+   * @en Label alignment.
+   */
+  labelAlign?: FormLabelAlign;
+}
+
+/** 表单事件。 */
+export interface Emits {
+  /** 表单提交（已阻止默认跳转）。 */
+  submit: [event: Event];
+}
+
+/** 表单插槽。 */
+export interface Slots {
+  /** 表单字段。 */
+  default: () => unknown;
+}
