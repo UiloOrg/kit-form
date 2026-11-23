@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import { UButton } from '@uilo/kit-button';
 import { UCheckbox } from '@uilo/kit-checkbox';
-import { UForm } from '@uilo/kit-form';
 import { UFormField } from '@uilo/kit-form-field';
 import { UInput } from '@uilo/kit-input';
+import { UInputNumber } from '@uilo/kit-input-number';
 import { URadioGroup } from '@uilo/kit-radio-group';
 import { USelect } from '@uilo/kit-select';
 import { USlider } from '@uilo/kit-slider';
-import { UStepper } from '@uilo/kit-stepper';
 import { USwitch } from '@uilo/kit-switch';
 import { UTextarea } from '@uilo/kit-textarea';
 import { UUpload, type UploadFile } from '@uilo/kit-upload';
 import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
 
 const name = ref('');
 const description = ref('');
@@ -40,7 +41,12 @@ const submit = (): void => {
 
 <template>
   <UForm label-position="top" @submit="submit">
-    <UFormField label="App name" html-for="all-name" required hint="Lowercase letters, digits and dots">
+    <UFormField
+      label="App name"
+      html-for="all-name"
+      required
+      hint="Lowercase letters, digits and dots"
+    >
       <UInput id="all-name" v-model="name" placeholder="com.example.app" />
     </UFormField>
     <UFormField label="App type">
@@ -53,7 +59,7 @@ const submit = (): void => {
       <UTextarea v-model="description" :rows="3" placeholder="What changed" />
     </UFormField>
     <UFormField label="Version quota">
-      <UStepper v-model="quota" :min="1" :max="100" />
+      <UInputNumber v-model="quota" :min="1" :max="100" />
     </UFormField>
     <UFormField label="Download limit">
       <USlider v-model="limit" />

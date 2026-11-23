@@ -50,7 +50,7 @@
     "@uilo/kit-radio-group": "^0.1.1",
     "@uilo/kit-select": "^0.1.1",
     "@uilo/kit-slider": "^0.1.1",
-    "@uilo/kit-stepper": "^0.1.1",
+    "@uilo/kit-input-number": "^0.1.1",
     "@uilo/kit-switch": "^0.1.1",
     "@uilo/kit-textarea": "^0.1.1",
     "@uilo/kit-upload": "^0.1.1",
@@ -90,6 +90,8 @@
     "access": "restricted"
   },
   "dependencies": {
-    "@uilo/kit-config": "^0.1.1"
+    "@uilo/kit-config": "^0.1.1",
+    "@uilo/kit-tokens": "^0.1.1",
+    "@uilo/kit-style": "^0.1.0"
   }
 }
