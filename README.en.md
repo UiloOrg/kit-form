@@ -1,6 +1,8 @@
 # UForm Form
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-form/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Form container that unifies field layout and label placement with top, left and inline layouts.
 
@@ -20,17 +22,18 @@ pnpm add @uilo/kit-form
 <script setup lang="ts">
 import { UButton } from '@uilo/kit-button';
 import { UCheckbox } from '@uilo/kit-checkbox';
-import { UForm } from '@uilo/kit-form';
 import { UFormField } from '@uilo/kit-form-field';
 import { UInput } from '@uilo/kit-input';
+import { UInputNumber } from '@uilo/kit-input-number';
 import { URadioGroup } from '@uilo/kit-radio-group';
 import { USelect } from '@uilo/kit-select';
 import { USlider } from '@uilo/kit-slider';
-import { UStepper } from '@uilo/kit-stepper';
 import { USwitch } from '@uilo/kit-switch';
 import { UTextarea } from '@uilo/kit-textarea';
 import { UUpload, type UploadFile } from '@uilo/kit-upload';
 import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
 
 const name = ref('');
 const description = ref('');
@@ -77,7 +80,7 @@ const submit = (): void => {
       <UTextarea v-model="description" :rows="3" placeholder="What changed" />
     </UFormField>
     <UFormField label="Version quota">
-      <UStepper v-model="quota" :min="1" :max="100" />
+      <UInputNumber v-model="quota" :min="1" :max="100" />
     </UFormField>
     <UFormField label="Download limit">
       <USlider v-model="limit" />
@@ -122,11 +125,11 @@ const submit = (): void => {
 
 ### Props
 
-| Prop             | Type                | Default   | Description                          |
-| ---------------- | ------------------- | --------- | ------------------------------------ |
-| `labelPosition?` | `FormLabelPosition` | `'top'`   | Label position: top, left or inline. |
-| `labelWidth?`    | `string             | number`   | `—`                                  | Label width for the left layout (numbers are px). |
-| `labelAlign?`    | `FormLabelAlign`    | `'right'` | Label alignment.                     |
+| Prop             | Type                | Default   | Description                                       |
+| ---------------- | ------------------- | --------- | ------------------------------------------------- |
+| `labelPosition?` | `FormLabelPosition` | `'top'`   | Label position: top, left or inline.              |
+| `labelWidth?`    | `string \| number`  | `—`       | Label width for the left layout (numbers are px). |
+| `labelAlign?`    | `FormLabelAlign`    | `'right'` | Label alignment.                                  |
 
 ### Events
 
@@ -134,8 +137,16 @@ const submit = (): void => {
 | -------- | ---------------- | ------------------------------------------------------- |
 | `submit` | `[event: Event]` | Emitted on submit; the default navigation is prevented. |
 
+### Exposed API
+
+| Method   | Type                      | Description |
+| -------- | ------------------------- | ----------- |
+| `root`   | `HTMLFormElement \| null` | —           |
+| `submit` | `void`                    | —           |
+| `reset`  | `void`                    | —           |
+
 ### Slots
 
-| Slot      | Description  |
-| --------- | ------------ |
-| `default` | Form fields. |
+| Slot      | Payload | Description  |
+| --------- | ------- | ------------ |
+| `default` | —       | Form fields. |
