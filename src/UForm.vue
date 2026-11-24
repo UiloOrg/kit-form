@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { FORM_CONTEXT_KEY } from '@uilo/kit-config';
-import { computed, provide } from 'vue';
+import { computed, provide, ref } from 'vue';
 
 import type { Emits, Props, Slots } from './form.types';
 
@@ -10,6 +10,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits<Emits>();
 defineSlots<Slots>();
+const formEl = ref<HTMLFormElement | null>(null);
 
 provide(FORM_CONTEXT_KEY, {
   labelPosition: props.labelPosition,
@@ -29,10 +30,27 @@ const style = computed(() =>
 const onSubmit = (event: Event): void => {
   emit('submit', event);
 };
+
+const submit = (): void => {
+  formEl.value?.requestSubmit();
+};
+
+const reset = (): void => {
+  formEl.value?.reset();
+};
+
+defineExpose({
+  get root(): HTMLFormElement | null {
+    return formEl.value;
+  },
+  submit,
+  reset,
+});
 </script>
 
 <template>
   <form
+    ref="formEl"
     class="u-form"
     :class="`u-form--${labelPosition}`"
     :style="style"

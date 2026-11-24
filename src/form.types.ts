@@ -18,6 +18,16 @@ export interface Props {
   labelAlign?: FormLabelAlign;
 }
 
+/** 表单对外暴露的方法。 */
+export interface Expose {
+  /** 原生表单元素。 */
+  readonly root: HTMLFormElement | null;
+  /** 触发原生提交；会触发 `submit` 事件。 */
+  submit(): void;
+  /** 重置表单原生状态。 */
+  reset(): void;
+}
+
 /** 表单事件。 */
 export interface Emits {
   /** 表单提交（已阻止默认跳转）。 */

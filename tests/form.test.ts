@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { defineComponent, h } from 'vue';
 
 import { UForm } from '../src';
@@ -42,5 +42,19 @@ describe('UForm', () => {
     const wrapper = mount(UForm);
     await wrapper.find('form').trigger('submit');
     expect(wrapper.emitted('submit')).toHaveLength(1);
+  });
+
+  it('暴露 root/submit/reset 方法', async () => {
+    const wrapper = mount(UForm);
+    expect(wrapper.vm.root).toBe(wrapper.find('form').element);
+    const form = wrapper.find('form').element as HTMLFormElement;
+    const requestSubmit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
+    wrapper.vm.submit();
+    expect(requestSubmit).toHaveBeenCalled();
+    const input = document.createElement('input');
+    input.value = 'dirty';
+    wrapper.vm.root?.appendChild(input);
+    wrapper.vm.reset();
+    expect(input.value).toBe('');
   });
 });
