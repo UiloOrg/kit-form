@@ -1,0 +1,147 @@
+# UForm 表单
+
+[English](https://github.com/UiloOrg/kit-form/blob/main/README.md) | 简体中文
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+
+表单容器：统一字段布局与标签位置，支持上下、左右与行内三种常用布局。
+
+- 分类：表单
+- 起始版本：0.1.1
+- 仓库：[UiloOrg/kit-form](https://github.com/UiloOrg/kit-form)
+
+## 安装
+
+```bash
+pnpm add @uilo/kit-form
+```
+
+## 使用
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { UCheckbox } from '@uilo/kit-checkbox';
+import { UFormField } from '@uilo/kit-form-field';
+import { UInput } from '@uilo/kit-input';
+import { UInputNumber } from '@uilo/kit-input-number';
+import { URadioGroup } from '@uilo/kit-radio-group';
+import { USelect } from '@uilo/kit-select';
+import { USlider } from '@uilo/kit-slider';
+import { USwitch } from '@uilo/kit-switch';
+import { UTextarea } from '@uilo/kit-textarea';
+import { UUpload, type UploadFile } from '@uilo/kit-upload';
+import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
+
+const name = ref('');
+const description = ref('');
+const type = ref('public');
+const visibility = ref('all');
+const quota = ref(10);
+const limit = ref(40);
+const notify = ref(true);
+const agreed = ref(false);
+const files = ref<UploadFile[]>([]);
+const submitted = ref('');
+
+const types = [
+  { label: '公开', value: 'public' },
+  { label: '企业内部', value: 'internal' },
+];
+const scopes = [
+  { label: '所有人', value: 'all' },
+  { label: '仅登录用户', value: 'signed-in' },
+];
+
+const submit = (): void => {
+  submitted.value = '已提交';
+};
+</script>
+
+<template>
+  <UForm label-position="top" @submit="submit">
+    <UFormField label="应用名称" html-for="all-name" required hint="小写字母、数字与点">
+      <UInput id="all-name" v-model="name" placeholder="com.example.app" />
+    </UFormField>
+    <UFormField label="应用类型">
+      <URadioGroup v-model="type" :options="types" />
+    </UFormField>
+    <UFormField label="可见范围" html-for="all-visibility">
+      <USelect id="all-visibility" v-model="visibility" :options="scopes" />
+    </UFormField>
+    <UFormField label="发布说明">
+      <UTextarea v-model="description" :rows="3" placeholder="本次更新内容" />
+    </UFormField>
+    <UFormField label="版本配额">
+      <UInputNumber v-model="quota" :min="1" :max="100" />
+    </UFormField>
+    <UFormField label="下载限速">
+      <USlider v-model="limit" />
+    </UFormField>
+    <UFormField label="发布通知">
+      <USwitch v-model="notify" label="通知" />
+    </UFormField>
+    <UFormField label="资源包">
+      <UUpload v-model:file-list="files" accept=".zip" :max-count="2" />
+    </UFormField>
+    <UFormField label="协议">
+      <UCheckbox v-model="agreed" label="我已阅读并同意开发者协议" />
+    </UFormField>
+    <div class="form-actions">
+      <UButton type="submit" variant="primary">提交</UButton>
+      <span v-if="submitted" class="form-status">{{ submitted }}</span>
+    </div>
+  </UForm>
+</template>
+
+<style scoped>
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-3);
+}
+
+.form-status {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+}
+</style>
+```
+
+## 示例
+
+- `AllFieldsDemo.vue`：全部字段
+- `InlineLayoutDemo.vue`：行内布局
+- `LeftLayoutDemo.vue`：左侧标签
+
+## API
+
+### 属性
+
+| 属性             | 类型                | 默认值    | 说明                                |
+| ---------------- | ------------------- | --------- | ----------------------------------- |
+| `labelPosition?` | `FormLabelPosition` | `'top'`   | 标签位置：上下、左右或行内。        |
+| `labelWidth?`    | `string \| number`  | `—`       | 左右布局时的标签宽度（数字按 px）。 |
+| `labelAlign?`    | `FormLabelAlign`    | `'right'` | 标签对齐方式。                      |
+
+### 事件
+
+| 事件     | 参数             | 说明                         |
+| -------- | ---------------- | ---------------------------- |
+| `submit` | `[event: Event]` | 表单提交（已阻止默认跳转）。 |
+
+### 实例方法
+
+| 方法     | 类型                      | 说明                                 |
+| -------- | ------------------------- | ------------------------------------ |
+| `root`   | `HTMLFormElement \| null` | 原生表单元素。                       |
+| `submit` | `void`                    | 触发原生提交；会触发 `submit` 事件。 |
+| `reset`  | `void`                    | 重置表单原生状态。                   |
+
+### 插槽
+
+| 插槽      | 参数 | 说明       |
+| --------- | ---- | ---------- |
+| `default` | —    | 表单字段。 |

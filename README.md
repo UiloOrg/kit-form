@@ -1,22 +1,22 @@
-# UForm 表单
+# UForm Form
 
-简体中文 | [English](https://github.com/UiloOrg/kit-form/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-form/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-表单容器：统一字段布局与标签位置，支持上下、左右与行内三种常用布局。
+Form container that unifies field layout and label placement with top, left and inline layouts.
 
-- 分类：表单
-- 起始版本：0.1.1
-- 仓库：[UiloOrg/kit-form](https://github.com/UiloOrg/kit-form)
+- Category：Form
+- Since：0.1.1
+- Repository：[UiloOrg/kit-form](https://github.com/UiloOrg/kit-form)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-form
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -47,50 +47,55 @@ const files = ref<UploadFile[]>([]);
 const submitted = ref('');
 
 const types = [
-  { label: '公开', value: 'public' },
-  { label: '企业内部', value: 'internal' },
+  { label: 'Public', value: 'public' },
+  { label: 'Internal', value: 'internal' },
 ];
 const scopes = [
-  { label: '所有人', value: 'all' },
-  { label: '仅登录用户', value: 'signed-in' },
+  { label: 'Everyone', value: 'all' },
+  { label: 'Signed-in users', value: 'signed-in' },
 ];
 
 const submit = (): void => {
-  submitted.value = '已提交';
+  submitted.value = 'Submitted';
 };
 </script>
 
 <template>
   <UForm label-position="top" @submit="submit">
-    <UFormField label="应用名称" html-for="all-name" required hint="小写字母、数字与点">
+    <UFormField
+      label="App name"
+      html-for="all-name"
+      required
+      hint="Lowercase letters, digits and dots"
+    >
       <UInput id="all-name" v-model="name" placeholder="com.example.app" />
     </UFormField>
-    <UFormField label="应用类型">
+    <UFormField label="App type">
       <URadioGroup v-model="type" :options="types" />
     </UFormField>
-    <UFormField label="可见范围" html-for="all-visibility">
+    <UFormField label="Visibility" html-for="all-visibility">
       <USelect id="all-visibility" v-model="visibility" :options="scopes" />
     </UFormField>
-    <UFormField label="发布说明">
-      <UTextarea v-model="description" :rows="3" placeholder="本次更新内容" />
+    <UFormField label="Release notes">
+      <UTextarea v-model="description" :rows="3" placeholder="What changed" />
     </UFormField>
-    <UFormField label="版本配额">
+    <UFormField label="Version quota">
       <UInputNumber v-model="quota" :min="1" :max="100" />
     </UFormField>
-    <UFormField label="下载限速">
+    <UFormField label="Download limit">
       <USlider v-model="limit" />
     </UFormField>
-    <UFormField label="发布通知">
-      <USwitch v-model="notify" label="通知" />
+    <UFormField label="Release notice">
+      <USwitch v-model="notify" label="Notify" />
     </UFormField>
-    <UFormField label="资源包">
+    <UFormField label="Resource bundle">
       <UUpload v-model:file-list="files" accept=".zip" :max-count="2" />
     </UFormField>
-    <UFormField label="协议">
-      <UCheckbox v-model="agreed" label="我已阅读并同意开发者协议" />
+    <UFormField label="Agreement">
+      <UCheckbox v-model="agreed" label="I have read and accept the developer agreement" />
     </UFormField>
     <div class="form-actions">
-      <UButton type="submit" variant="primary">提交</UButton>
+      <UButton type="submit" variant="primary">Submit</UButton>
       <span v-if="submitted" class="form-status">{{ submitted }}</span>
     </div>
   </UForm>
@@ -110,38 +115,38 @@ const submit = (): void => {
 </style>
 ```
 
-## 示例
+## Examples
 
-- `AllFieldsDemo.vue`：全部字段
-- `InlineLayoutDemo.vue`：行内布局
-- `LeftLayoutDemo.vue`：左侧标签
+- `AllFieldsDemo.en-US.vue`: All field types
+- `InlineLayoutDemo.en-US.vue`: Inline layout
+- `LeftLayoutDemo.en-US.vue`: Left label layout
 
 ## API
 
-### 属性
+### Props
 
-| 属性             | 类型                | 默认值    | 说明                                |
-| ---------------- | ------------------- | --------- | ----------------------------------- |
-| `labelPosition?` | `FormLabelPosition` | `'top'`   | 标签位置：上下、左右或行内。        |
-| `labelWidth?`    | `string \| number`  | `—`       | 左右布局时的标签宽度（数字按 px）。 |
-| `labelAlign?`    | `FormLabelAlign`    | `'right'` | 标签对齐方式。                      |
+| Prop             | Type                | Default   | Description                                       |
+| ---------------- | ------------------- | --------- | ------------------------------------------------- |
+| `labelPosition?` | `FormLabelPosition` | `'top'`   | Label position: top, left or inline.              |
+| `labelWidth?`    | `string \| number`  | `—`       | Label width for the left layout (numbers are px). |
+| `labelAlign?`    | `FormLabelAlign`    | `'right'` | Label alignment.                                  |
 
-### 事件
+### Events
 
-| 事件     | 参数             | 说明                         |
-| -------- | ---------------- | ---------------------------- |
-| `submit` | `[event: Event]` | 表单提交（已阻止默认跳转）。 |
+| Event    | Payload          | Description                                             |
+| -------- | ---------------- | ------------------------------------------------------- |
+| `submit` | `[event: Event]` | Emitted on submit; the default navigation is prevented. |
 
-### 实例方法
+### Exposed API
 
-| 方法     | 类型                      | 说明                                 |
-| -------- | ------------------------- | ------------------------------------ |
-| `root`   | `HTMLFormElement \| null` | 原生表单元素。                       |
-| `submit` | `void`                    | 触发原生提交；会触发 `submit` 事件。 |
-| `reset`  | `void`                    | 重置表单原生状态。                   |
+| Method   | Type                      | Description |
+| -------- | ------------------------- | ----------- |
+| `root`   | `HTMLFormElement \| null` | —           |
+| `submit` | `void`                    | —           |
+| `reset`  | `void`                    | —           |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数 | 说明       |
-| --------- | ---- | ---------- |
-| `default` | —    | 表单字段。 |
+| Slot      | Payload | Description  |
+| --------- | ------- | ------------ |
+| `default` | —       | Form fields. |
