@@ -25,5 +25,5 @@
 
 - 一个包只导出一个 UI 组件；布局上下文必须通过 `@uilo/kit-config` 共享，不得反向依赖 `@uilo/kit-form-field`。
 - 字段布局由容器注入、字段消费；`UFormField` 可单独使用（默认 top），不得要求必须包裹 `UForm`。
-- 中文是唯一源：TSDoc 与 `src/meta.ts` 写中文；英文只写 `src/i18n/en-US.json`。
+- 中文是唯一源：TSDoc 写中文；中文文案写 `src/i18n/zh-CN.json`，英文写 `src/i18n/en-US.json`；必要元数据（`name`/`since`/`examplesOrder`）在 `package.json` 的 `uilo`。
 - 测试放 `tests/`，使用 Vitest Browser Mode，禁止 jsdom。

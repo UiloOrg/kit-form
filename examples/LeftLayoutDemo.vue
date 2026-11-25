@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { UForm } from '@uilo/kit-form';
 import { UFormField } from '@uilo/kit-form-field';
 import { UInput } from '@uilo/kit-input';
 import { USelect } from '@uilo/kit-select';
 import { USwitch } from '@uilo/kit-switch';
 import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
 
 const name = ref('com.example.app');
 const visibility = ref('all');

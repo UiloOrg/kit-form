@@ -4,4 +4,4 @@ export type {
   Expose as FormExpose,
   Props as FormProps,
   Slots as FormSlots,
-} from './form.types';
+} from './UForm.vue';

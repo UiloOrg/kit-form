@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-form",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo 表单容器 UForm：统一字段与上下/左右/行内布局",
   "type": "module",
   "main": "./dist/index.js",
@@ -42,18 +42,18 @@
     "@uilo/cli-config": "^0.1.1",
     "@uilo/cli-docs": "^0.2.0",
     "@uilo/cli-rules": "^0.1.0",
-    "@uilo/kit-button": "^0.1.1",
-    "@uilo/kit-checkbox": "^0.1.1",
-    "@uilo/kit-form-field": "^0.1.1",
-    "@uilo/kit-icon": "^0.1.1",
-    "@uilo/kit-input": "^0.1.1",
-    "@uilo/kit-radio-group": "^0.1.1",
-    "@uilo/kit-select": "^0.1.1",
-    "@uilo/kit-slider": "^0.1.1",
-    "@uilo/kit-input-number": "^0.1.1",
-    "@uilo/kit-switch": "^0.1.1",
-    "@uilo/kit-textarea": "^0.1.1",
-    "@uilo/kit-upload": "^0.1.1",
+    "@uilo/kit-button": "^0.2.0",
+    "@uilo/kit-checkbox": "^0.2.0",
+    "@uilo/kit-form-field": "^0.2.0",
+    "@uilo/kit-icon": "^0.2.0",
+    "@uilo/kit-input": "^0.2.0",
+    "@uilo/kit-radio-group": "^0.2.0",
+    "@uilo/kit-select": "^0.2.0",
+    "@uilo/kit-slider": "^0.2.0",
+    "@uilo/kit-input-number": "^0.2.0",
+    "@uilo/kit-switch": "^0.2.0",
+    "@uilo/kit-textarea": "^0.2.0",
+    "@uilo/kit-upload": "^0.2.0",
     "@uilo/lint-config": "^0.1.1",
     "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",
@@ -93,5 +93,9 @@
     "@uilo/kit-config": "^0.1.1",
     "@uilo/kit-tokens": "^0.1.1",
     "@uilo/kit-style": "^0.1.0"
+  },
+  "uilo": {
+    "name": "UForm",
+    "since": "0.1.1"
   }
 }

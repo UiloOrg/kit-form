@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { UButton } from '@uilo/kit-button';
-import { UForm } from '@uilo/kit-form';
 import { UFormField } from '@uilo/kit-form-field';
 import { UInput } from '@uilo/kit-input';
 import { USelect } from '@uilo/kit-select';
 import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
 
 const keyword = ref('');
 const type = ref('all');
