@@ -9,6 +9,7 @@
 - 分类：表单
 - 起始版本：0.1.1
 - 仓库：[UiloOrg/kit-form](https://github.com/UiloOrg/kit-form)
+- 文档：[uilo.dev/zh-CN/components/form](https://uilo.dev/zh-CN/components/form)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-form
 ```
 
 ## 使用
+
+```ts
+import { UForm } from '@uilo/kit-form';
+```
+
+## 示例
+
+### 全部字段
 
 ```vue
 <script setup lang="ts">
@@ -110,11 +119,75 @@ const submit = (): void => {
 </style>
 ```
 
-## 示例
+### 行内布局
 
-- `AllFieldsDemo.vue`：全部字段
-- `InlineLayoutDemo.vue`：行内布局
-- `LeftLayoutDemo.vue`：左侧标签
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { UFormField } from '@uilo/kit-form-field';
+import { UInput } from '@uilo/kit-input';
+import { USelect } from '@uilo/kit-select';
+import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
+
+const keyword = ref('');
+const type = ref('all');
+const types = [
+  { label: '全部', value: 'all' },
+  { label: '应用', value: 'app' },
+  { label: '组件', value: 'component' },
+];
+</script>
+
+<template>
+  <UForm label-position="inline">
+    <UFormField label="关键词" html-for="inline-keyword">
+      <UInput id="inline-keyword" v-model="keyword" placeholder="搜索应用" />
+    </UFormField>
+    <UFormField label="类型" html-for="inline-type">
+      <USelect id="inline-type" v-model="type" :options="types" />
+    </UFormField>
+    <UButton type="submit" variant="primary">查询</UButton>
+  </UForm>
+</template>
+```
+
+### 左侧标签
+
+```vue
+<script setup lang="ts">
+import { UFormField } from '@uilo/kit-form-field';
+import { UInput } from '@uilo/kit-input';
+import { USelect } from '@uilo/kit-select';
+import { USwitch } from '@uilo/kit-switch';
+import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
+
+const name = ref('com.example.app');
+const visibility = ref('all');
+const notify = ref(true);
+const scopes = [
+  { label: '所有人', value: 'all' },
+  { label: '仅登录用户', value: 'signed-in' },
+];
+</script>
+
+<template>
+  <UForm label-position="left" label-width="96px">
+    <UFormField label="应用名称" html-for="left-name">
+      <UInput id="left-name" v-model="name" />
+    </UFormField>
+    <UFormField label="可见范围" html-for="left-visibility">
+      <USelect id="left-visibility" v-model="visibility" :options="scopes" />
+    </UFormField>
+    <UFormField label="发布通知">
+      <USwitch v-model="notify" label="通知" />
+    </UFormField>
+  </UForm>
+</template>
+```
 
 ## API
 

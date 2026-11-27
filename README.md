@@ -9,6 +9,7 @@ Form container that unifies field layout and label placement with top, left and 
 - Category：Form
 - Since：0.1.1
 - Repository：[UiloOrg/kit-form](https://github.com/UiloOrg/kit-form)
+- Documentation：[uilo.dev/components/form](https://uilo.dev/components/form)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-form
 ```
 
 ## Usage
+
+```ts
+import { UForm } from '@uilo/kit-form';
+```
+
+## Examples
+
+### All field types
 
 ```vue
 <script setup lang="ts">
@@ -115,11 +124,75 @@ const submit = (): void => {
 </style>
 ```
 
-## Examples
+### Inline layout
 
-- `AllFieldsDemo.en-US.vue`: All field types
-- `InlineLayoutDemo.en-US.vue`: Inline layout
-- `LeftLayoutDemo.en-US.vue`: Left label layout
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { UFormField } from '@uilo/kit-form-field';
+import { UInput } from '@uilo/kit-input';
+import { USelect } from '@uilo/kit-select';
+import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
+
+const keyword = ref('');
+const type = ref('all');
+const types = [
+  { label: 'All', value: 'all' },
+  { label: 'Apps', value: 'app' },
+  { label: 'Components', value: 'component' },
+];
+</script>
+
+<template>
+  <UForm label-position="inline">
+    <UFormField label="Keyword" html-for="inline-keyword">
+      <UInput id="inline-keyword" v-model="keyword" placeholder="Search apps" />
+    </UFormField>
+    <UFormField label="Type" html-for="inline-type">
+      <USelect id="inline-type" v-model="type" :options="types" />
+    </UFormField>
+    <UButton type="submit" variant="primary">Search</UButton>
+  </UForm>
+</template>
+```
+
+### Left label layout
+
+```vue
+<script setup lang="ts">
+import { UFormField } from '@uilo/kit-form-field';
+import { UInput } from '@uilo/kit-input';
+import { USelect } from '@uilo/kit-select';
+import { USwitch } from '@uilo/kit-switch';
+import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
+
+const name = ref('com.example.app');
+const visibility = ref('all');
+const notify = ref(true);
+const scopes = [
+  { label: 'Everyone', value: 'all' },
+  { label: 'Signed-in users', value: 'signed-in' },
+];
+</script>
+
+<template>
+  <UForm label-position="left" label-width="96px">
+    <UFormField label="App name" html-for="left-name">
+      <UInput id="left-name" v-model="name" />
+    </UFormField>
+    <UFormField label="Visibility" html-for="left-visibility">
+      <USelect id="left-visibility" v-model="visibility" :options="scopes" />
+    </UFormField>
+    <UFormField label="Release notice">
+      <USwitch v-model="notify" label="Notify" />
+    </UFormField>
+  </UForm>
+</template>
+```
 
 ## API
 
