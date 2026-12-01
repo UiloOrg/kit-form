@@ -3,6 +3,7 @@ import { createApp, h } from 'vue';
 import AllFieldsDemo from '../../examples/AllFieldsDemo.vue';
 import InlineLayoutDemo from '../../examples/InlineLayoutDemo.vue';
 import LeftLayoutDemo from '../../examples/LeftLayoutDemo.vue';
+import ValidationDemo from '../../examples/ValidationDemo.vue';
 
 createApp({
   render: () =>
@@ -10,5 +11,6 @@ createApp({
       h('section', { 'data-demo': 'all' }, [h(AllFieldsDemo)]),
       h('section', { 'data-demo': 'left' }, [h(LeftLayoutDemo)]),
       h('section', { 'data-demo': 'inline' }, [h(InlineLayoutDemo)]),
+      h('section', { 'data-demo': 'validation' }, [h(ValidationDemo)]),
     ]),
 }).mount('#app');

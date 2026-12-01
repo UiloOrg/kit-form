@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-表单容器：统一字段布局与标签位置，支持上下、左右与行内三种常用布局。
+表单容器：统一字段布局与标签位置，提供原生校验、提交、重置与 invalid 事件。
 
 - 分类：表单
 - 起始版本：0.1.1
@@ -119,40 +119,6 @@ const submit = (): void => {
 </style>
 ```
 
-### 行内布局
-
-```vue
-<script setup lang="ts">
-import { UButton } from '@uilo/kit-button';
-import { UFormField } from '@uilo/kit-form-field';
-import { UInput } from '@uilo/kit-input';
-import { USelect } from '@uilo/kit-select';
-import { ref } from 'vue';
-
-import { UForm } from '@uilo/kit-form';
-
-const keyword = ref('');
-const type = ref('all');
-const types = [
-  { label: '全部', value: 'all' },
-  { label: '应用', value: 'app' },
-  { label: '组件', value: 'component' },
-];
-</script>
-
-<template>
-  <UForm label-position="inline">
-    <UFormField label="关键词" html-for="inline-keyword">
-      <UInput id="inline-keyword" v-model="keyword" placeholder="搜索应用" />
-    </UFormField>
-    <UFormField label="类型" html-for="inline-type">
-      <USelect id="inline-type" v-model="type" :options="types" />
-    </UFormField>
-    <UButton type="submit" variant="primary">查询</UButton>
-  </UForm>
-</template>
-```
-
 ### 左侧标签
 
 ```vue
@@ -189,6 +155,115 @@ const scopes = [
 </template>
 ```
 
+### 行内布局
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { UFormField } from '@uilo/kit-form-field';
+import { UInput } from '@uilo/kit-input';
+import { USelect } from '@uilo/kit-select';
+import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
+
+const keyword = ref('');
+const type = ref('all');
+const types = [
+  { label: '全部', value: 'all' },
+  { label: '应用', value: 'app' },
+  { label: '组件', value: 'component' },
+];
+</script>
+
+<template>
+  <UForm label-position="inline">
+    <UFormField label="关键词" html-for="inline-keyword">
+      <UInput id="inline-keyword" v-model="keyword" placeholder="搜索应用" />
+    </UFormField>
+    <UFormField label="类型" html-for="inline-type">
+      <USelect id="inline-type" v-model="type" :options="types" />
+    </UFormField>
+    <UButton type="submit" variant="primary">查询</UButton>
+  </UForm>
+</template>
+```
+
+### 原生校验与重置
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { UFormField } from '@uilo/kit-form-field';
+import { UInput } from '@uilo/kit-input';
+import { ref } from 'vue';
+
+import { UForm, type FormExpose } from '@uilo/kit-form';
+
+const form = ref<FormExpose | null>(null);
+const name = ref('');
+const status = ref('');
+const invalidCount = ref(0);
+
+const validate = (): void => {
+  status.value = form.value?.validate() ? '原生校验通过' : '原生校验未通过';
+};
+
+const submit = (): void => {
+  status.value = '已提交';
+};
+
+const reset = (): void => {
+  status.value = '已重置';
+};
+</script>
+
+<template>
+  <UForm
+    id="validation-form"
+    ref="form"
+    name="profile"
+    autocomplete="off"
+    aria-label="账号表单"
+    @submit="submit"
+    @reset="reset"
+    @invalid="invalidCount += 1"
+  >
+    <UFormField label="账号名称" html-for="validation-name" required hint="至少 3 个字符">
+      <UInput
+        id="validation-name"
+        v-model="name"
+        name="name"
+        required
+        :minlength="3"
+        placeholder="输入账号名称"
+      />
+    </UFormField>
+    <div class="form-actions">
+      <UButton type="submit" variant="primary">提交</UButton>
+      <UButton type="reset">重置</UButton>
+      <UButton type="button" @click="validate">校验</UButton>
+      <span v-if="status" class="form-status">{{ status }}</span>
+      <span v-if="invalidCount" class="form-status">invalid {{ invalidCount }}</span>
+    </div>
+  </UForm>
+</template>
+
+<style scoped>
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-3);
+}
+
+.form-status {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+}
+</style>
+```
+
 ## API
 
 ### 属性
@@ -198,20 +273,27 @@ const scopes = [
 | `labelPosition?` | `FormLabelPosition` | `'top'`   | 标签位置：上下、左右或行内。        |
 | `labelWidth?`    | `string \| number`  | `—`       | 左右布局时的标签宽度（数字按 px）。 |
 | `labelAlign?`    | `FormLabelAlign`    | `'right'` | 标签对齐方式。                      |
+| `novalidate?`    | `boolean`           | `false`   | 是否关闭浏览器原生校验。            |
+| `autocomplete?`  | `string`            | `—`       | 原生 autocomplete。                 |
+| `name?`          | `string`            | `—`       | 原生 name。                         |
 
 ### 事件
 
-| 事件     | 参数             | 说明                         |
-| -------- | ---------------- | ---------------------------- |
-| `submit` | `[event: Event]` | 表单提交（已阻止默认跳转）。 |
+| 事件      | 参数                     | 说明                                      |
+| --------- | ------------------------ | ----------------------------------------- |
+| `submit`  | `[event: Event]`         | 表单提交（已阻止默认跳转）。              |
+| `reset`   | `[event: Event]`         | 表单重置。                                |
+| `invalid` | `[element: HTMLElement]` | 原生 invalid 事件，每次失败控件触发一次。 |
 
 ### 实例方法
 
-| 方法     | 类型                      | 说明                                 |
-| -------- | ------------------------- | ------------------------------------ |
-| `root`   | `HTMLFormElement \| null` | 原生表单元素。                       |
-| `submit` | `void`                    | 触发原生提交；会触发 `submit` 事件。 |
-| `reset`  | `void`                    | 重置表单原生状态。                   |
+| 方法             | 类型                      | 说明                                             |
+| ---------------- | ------------------------- | ------------------------------------------------ |
+| `root`           | `HTMLFormElement \| null` | 原生表单元素。                                   |
+| `submit`         | `void`                    | 触发原生提交；会触发 `submit` 事件。             |
+| `reset`          | `void`                    | 重置表单原生状态。                               |
+| `validate`       | `boolean`                 | 执行原生校验；返回是否通过。                     |
+| `reportValidity` | `boolean`                 | 执行原生校验并请求浏览器展示错误；返回是否通过。 |
 
 ### 插槽
 

@@ -17,6 +17,16 @@ export interface Props {
    * @en Label alignment.
    */
   labelAlign?: FormLabelAlign;
+  /**
+   * 是否关闭浏览器原生校验。
+   * @default false
+   * @en Whether to disable native validation.
+   */
+  novalidate?: boolean;
+  /** 原生 autocomplete。 */
+  autocomplete?: string;
+  /** 原生 name。 */
+  name?: string;
 }
 
 /** 表单对外暴露的方法。 */
@@ -27,12 +37,20 @@ export interface Expose {
   submit(): void;
   /** 重置表单原生状态。 */
   reset(): void;
+  /** 执行原生校验；返回是否通过。 */
+  validate(): boolean;
+  /** 执行原生校验并请求浏览器展示错误；返回是否通过。 */
+  reportValidity(): boolean;
 }
 
 /** 表单事件。 */
 export interface Emits {
   /** 表单提交（已阻止默认跳转）。 */
   submit: [event: Event];
+  /** 表单重置。 */
+  reset: [event: Event];
+  /** 原生 invalid 事件，每次失败控件触发一次。 */
+  invalid: [element: HTMLElement];
 }
 
 /** 表单插槽。 */
@@ -49,15 +67,24 @@ import { computed, provide, ref } from 'vue';
 const props = withDefaults(defineProps<Props>(), {
   labelPosition: 'top',
   labelAlign: 'right',
+  novalidate: false,
+  autocomplete: '',
+  name: '',
 });
 const emit = defineEmits<Emits>();
 defineSlots<Slots>();
 const formEl = ref<HTMLFormElement | null>(null);
 
 provide(FORM_CONTEXT_KEY, {
-  labelPosition: props.labelPosition,
-  labelWidth: props.labelWidth,
-  labelAlign: props.labelAlign,
+  get labelPosition() {
+    return props.labelPosition;
+  },
+  get labelWidth() {
+    return props.labelWidth;
+  },
+  get labelAlign() {
+    return props.labelAlign;
+  },
 });
 
 const style = computed(() =>
@@ -73,6 +100,14 @@ const onSubmit = (event: Event): void => {
   emit('submit', event);
 };
 
+const onReset = (event: Event): void => {
+  emit('reset', event);
+};
+
+const onInvalid = (event: Event): void => {
+  if (event.target instanceof HTMLElement) emit('invalid', event.target);
+};
+
 const submit = (): void => {
   formEl.value?.requestSubmit();
 };
@@ -81,12 +116,17 @@ const reset = (): void => {
   formEl.value?.reset();
 };
 
+const validate = (): boolean => formEl.value?.checkValidity() ?? true;
+const reportValidity = (): boolean => formEl.value?.reportValidity() ?? true;
+
 defineExpose({
   get root(): HTMLFormElement | null {
     return formEl.value;
   },
   submit,
   reset,
+  validate,
+  reportValidity,
 });
 </script>
 
@@ -96,7 +136,12 @@ defineExpose({
     class="u-form"
     :class="`u-form--${labelPosition}`"
     :style="style"
+    :name="name || undefined"
+    :autocomplete="autocomplete || undefined"
+    :novalidate="novalidate"
     @submit.prevent="onSubmit"
+    @reset="onReset"
+    @invalid.capture="onInvalid"
   >
     <slot />
   </form>

@@ -5,7 +5,7 @@ test('form：全字段与三种布局', async ({ page }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
-  await expect(page.locator('form.u-form')).toHaveCount(3);
+  await expect(page.locator('form.u-form')).toHaveCount(4);
   await expect(page.locator('[data-demo="all"] .u-form-field')).toHaveCount(9);
   await expect(page.locator('[data-demo="left"] .u-form-field--left')).toHaveCount(3);
   await expect(page.locator('[data-demo="inline"] .u-form-field--inline')).toHaveCount(2);
@@ -13,5 +13,28 @@ test('form：全字段与三种布局', async ({ page }, testInfo) => {
   await page.locator('[data-demo="all"] button[type="submit"]').click();
   await expect(page.locator('[data-demo="all"] .form-status')).toHaveText('已提交');
   await captureStep(page, testInfo, '02-submitted');
+
+  const validation = page.locator('[data-demo="validation"]');
+  const form = validation.locator('form');
+  await expect(form).toHaveAttribute('name', 'profile');
+  await expect(form).toHaveAttribute('autocomplete', 'off');
+  await expect(form).toHaveAttribute('aria-label', '账号表单');
+  const name = validation.locator('#validation-name');
+  await validation.getByRole('button', { name: '校验' }).click();
+  await expect(validation.locator('.form-status').first()).toHaveText('原生校验未通过');
+  await expect(validation.locator('.form-status').nth(1)).toHaveText('invalid 1');
+  await name.fill('abc');
+  await validation.getByRole('button', { name: '校验' }).click();
+  await expect(validation.locator('.form-status').first()).toHaveText('原生校验通过');
+  await validation.getByRole('button', { name: '重置' }).click();
+  await expect(name).toHaveValue('');
+  await expect(validation.locator('.form-status').first()).toHaveText('已重置');
+  await validation.getByRole('button', { name: '提交' }).click();
+  await expect(validation.locator('.form-status').first()).toHaveText('已重置');
+  await name.fill('abc');
+  await validation.getByRole('button', { name: '提交' }).click();
+  await expect(validation.locator('.form-status').first()).toHaveText('已提交');
+  await captureStep(page, testInfo, '03-validation');
+
   expect(errors).toEqual([]);
 });

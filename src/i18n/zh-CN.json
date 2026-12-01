@@ -1,7 +1,8 @@
 {
   "meta.title": "表单",
-  "meta.description": "表单容器：统一字段布局与标签位置，支持上下、左右与行内三种常用布局。",
+  "meta.description": "表单容器：统一字段布局与标签位置，提供原生校验、提交、重置与 invalid 事件。",
   "examples.AllFieldsDemo": "全部字段",
+  "examples.LeftLayoutDemo": "左侧标签",
   "examples.InlineLayoutDemo": "行内布局",
-  "examples.LeftLayoutDemo": "左侧标签"
+  "examples.ValidationDemo": "原生校验与重置"
 }

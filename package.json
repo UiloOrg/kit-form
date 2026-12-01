@@ -95,6 +95,12 @@
   },
   "uilo": {
     "name": "UForm",
-    "since": "0.1.1"
+    "since": "0.1.1",
+    "examplesOrder": [
+      "AllFieldsDemo",
+      "LeftLayoutDemo",
+      "InlineLayoutDemo",
+      "ValidationDemo"
+    ]
   }
 }

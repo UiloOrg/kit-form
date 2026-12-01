@@ -58,3 +58,52 @@ describe('UForm', () => {
     expect(input.value).toBe('');
   });
 });
+
+describe('UForm validation and reactivity', () => {
+  it('上下/左右布局上下文随属性更新', async () => {
+    const wrapper = mount(UForm, {
+      props: { labelPosition: 'top' },
+      slots: { default: () => h(UFormField, { label: '名称' }, () => h(Input)) },
+    });
+    expect(wrapper.find('.u-form-field').classes()).toContain('u-form-field--top');
+    await wrapper.setProps({ labelPosition: 'left', labelWidth: 88 });
+    expect(wrapper.find('.u-form-field').classes()).toContain('u-form-field--left');
+    expect(wrapper.attributes('style')).toContain('--uilo-form-label-width: 88px');
+  });
+
+  it('validate 返回原生校验结果', () => {
+    const wrapper = mount(UForm, {
+      slots: { default: () => h('input', { required: true }) },
+    });
+    const vm = wrapper.vm as unknown as { validate: () => boolean };
+    expect(vm.validate()).toBe(false);
+    (wrapper.find('input').element as HTMLInputElement).value = 'ok';
+    expect(vm.validate()).toBe(true);
+  });
+
+  it('reportValidity 触发 invalid 事件', () => {
+    const wrapper = mount(UForm, {
+      slots: { default: () => h('input', { required: true }) },
+    });
+    const vm = wrapper.vm as unknown as { reportValidity: () => boolean };
+    expect(vm.reportValidity()).toBe(false);
+    expect(wrapper.emitted('invalid')).toHaveLength(1);
+    expect(wrapper.emitted('invalid')?.[0]?.[0]).toBe(wrapper.find('input').element);
+  });
+
+  it('重置触发 reset 事件', () => {
+    const wrapper = mount(UForm);
+    wrapper.vm.reset();
+    expect(wrapper.emitted('reset')).toHaveLength(1);
+  });
+
+  it('透传原生 name、autocomplete 与 novalidate', () => {
+    const wrapper = mount(UForm, {
+      props: { name: 'settings', autocomplete: 'off', novalidate: true },
+    });
+    const form = wrapper.find('form');
+    expect(form.attributes('name')).toBe('settings');
+    expect(form.attributes('autocomplete')).toBe('off');
+    expect(form.attributes('novalidate')).toBeDefined();
+  });
+});

@@ -1,12 +1,18 @@
 {
   "meta.title": "Form",
-  "meta.description": "Form container that unifies field layout and label placement with top, left and inline layouts.",
+  "meta.description": "Form container with unified field layout and native validation, submit, reset and invalid events.",
   "props.labelPosition": "Label position: top, left or inline.",
   "props.labelWidth": "Label width for the left layout (numbers are px).",
   "props.labelAlign": "Label alignment.",
+  "props.novalidate": "Whether to disable native validation.",
+  "props.autocomplete": "Native autocomplete.",
+  "props.name": "Native name.",
   "events.submit": "Emitted on submit; the default navigation is prevented.",
+  "events.reset": "Emitted when the form is reset.",
+  "events.invalid": "Emitted for each control that fails native validation.",
   "slots.default": "Form fields.",
   "examples.AllFieldsDemo": "All field types",
   "examples.LeftLayoutDemo": "Left label layout",
-  "examples.InlineLayoutDemo": "Inline layout"
+  "examples.InlineLayoutDemo": "Inline layout",
+  "examples.ValidationDemo": "Native validation and reset"
 }

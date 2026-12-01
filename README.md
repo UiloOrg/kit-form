@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-form/blob/main/README.zh
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-Form container that unifies field layout and label placement with top, left and inline layouts.
+Form container with unified field layout and native validation, submit, reset and invalid events.
 
 - Category：Form
 - Since：0.1.1
@@ -124,40 +124,6 @@ const submit = (): void => {
 </style>
 ```
 
-### Inline layout
-
-```vue
-<script setup lang="ts">
-import { UButton } from '@uilo/kit-button';
-import { UFormField } from '@uilo/kit-form-field';
-import { UInput } from '@uilo/kit-input';
-import { USelect } from '@uilo/kit-select';
-import { ref } from 'vue';
-
-import { UForm } from '@uilo/kit-form';
-
-const keyword = ref('');
-const type = ref('all');
-const types = [
-  { label: 'All', value: 'all' },
-  { label: 'Apps', value: 'app' },
-  { label: 'Components', value: 'component' },
-];
-</script>
-
-<template>
-  <UForm label-position="inline">
-    <UFormField label="Keyword" html-for="inline-keyword">
-      <UInput id="inline-keyword" v-model="keyword" placeholder="Search apps" />
-    </UFormField>
-    <UFormField label="Type" html-for="inline-type">
-      <USelect id="inline-type" v-model="type" :options="types" />
-    </UFormField>
-    <UButton type="submit" variant="primary">Search</UButton>
-  </UForm>
-</template>
-```
-
 ### Left label layout
 
 ```vue
@@ -194,6 +160,120 @@ const scopes = [
 </template>
 ```
 
+### Inline layout
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { UFormField } from '@uilo/kit-form-field';
+import { UInput } from '@uilo/kit-input';
+import { USelect } from '@uilo/kit-select';
+import { ref } from 'vue';
+
+import { UForm } from '@uilo/kit-form';
+
+const keyword = ref('');
+const type = ref('all');
+const types = [
+  { label: 'All', value: 'all' },
+  { label: 'Apps', value: 'app' },
+  { label: 'Components', value: 'component' },
+];
+</script>
+
+<template>
+  <UForm label-position="inline">
+    <UFormField label="Keyword" html-for="inline-keyword">
+      <UInput id="inline-keyword" v-model="keyword" placeholder="Search apps" />
+    </UFormField>
+    <UFormField label="Type" html-for="inline-type">
+      <USelect id="inline-type" v-model="type" :options="types" />
+    </UFormField>
+    <UButton type="submit" variant="primary">Search</UButton>
+  </UForm>
+</template>
+```
+
+### Native validation and reset
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { UFormField } from '@uilo/kit-form-field';
+import { UInput } from '@uilo/kit-input';
+import { ref } from 'vue';
+
+import { UForm, type FormExpose } from '@uilo/kit-form';
+
+const form = ref<FormExpose | null>(null);
+const name = ref('');
+const status = ref('');
+const invalidCount = ref(0);
+
+const validate = (): void => {
+  status.value = form.value?.validate() ? 'Native validation passed' : 'Native validation failed';
+};
+
+const submit = (): void => {
+  status.value = 'Submitted';
+};
+
+const reset = (): void => {
+  status.value = 'Reset';
+};
+</script>
+
+<template>
+  <UForm
+    id="validation-form"
+    ref="form"
+    name="profile"
+    autocomplete="off"
+    aria-label="Account form"
+    @submit="submit"
+    @reset="reset"
+    @invalid="invalidCount += 1"
+  >
+    <UFormField
+      label="Account name"
+      html-for="validation-name"
+      required
+      hint="At least 3 characters"
+    >
+      <UInput
+        id="validation-name"
+        v-model="name"
+        name="name"
+        required
+        :minlength="3"
+        placeholder="Enter an account name"
+      />
+    </UFormField>
+    <div class="form-actions">
+      <UButton type="submit" variant="primary">Submit</UButton>
+      <UButton type="reset">Reset</UButton>
+      <UButton type="button" @click="validate">Validate</UButton>
+      <span v-if="status" class="form-status">{{ status }}</span>
+      <span v-if="invalidCount" class="form-status">invalid {{ invalidCount }}</span>
+    </div>
+  </UForm>
+</template>
+
+<style scoped>
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-3);
+}
+
+.form-status {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+}
+</style>
+```
+
 ## API
 
 ### Props
@@ -203,20 +283,27 @@ const scopes = [
 | `labelPosition?` | `FormLabelPosition` | `'top'`   | Label position: top, left or inline.              |
 | `labelWidth?`    | `string \| number`  | `—`       | Label width for the left layout (numbers are px). |
 | `labelAlign?`    | `FormLabelAlign`    | `'right'` | Label alignment.                                  |
+| `novalidate?`    | `boolean`           | `false`   | Whether to disable native validation.             |
+| `autocomplete?`  | `string`            | `—`       | Native autocomplete.                              |
+| `name?`          | `string`            | `—`       | Native name.                                      |
 
 ### Events
 
-| Event    | Payload          | Description                                             |
-| -------- | ---------------- | ------------------------------------------------------- |
-| `submit` | `[event: Event]` | Emitted on submit; the default navigation is prevented. |
+| Event     | Payload                  | Description                                             |
+| --------- | ------------------------ | ------------------------------------------------------- |
+| `submit`  | `[event: Event]`         | Emitted on submit; the default navigation is prevented. |
+| `reset`   | `[event: Event]`         | Emitted when the form is reset.                         |
+| `invalid` | `[element: HTMLElement]` | Emitted for each control that fails native validation.  |
 
 ### Exposed API
 
-| Method   | Type                      | Description |
-| -------- | ------------------------- | ----------- |
-| `root`   | `HTMLFormElement \| null` | —           |
-| `submit` | `void`                    | —           |
-| `reset`  | `void`                    | —           |
+| Method           | Type                      | Description |
+| ---------------- | ------------------------- | ----------- |
+| `root`           | `HTMLFormElement \| null` | —           |
+| `submit`         | `void`                    | —           |
+| `reset`          | `void`                    | —           |
+| `validate`       | `boolean`                 | —           |
+| `reportValidity` | `boolean`                 | —           |
 
 ### Slots
 
