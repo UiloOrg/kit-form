@@ -61,10 +61,10 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { FORM_CONTEXT_KEY } from '@uilo/kit-config';
+import { FORM_CONTEXT_KEY, useComponentProps } from '@uilo/kit-config';
 import { computed, provide, ref } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   labelPosition: 'top',
   labelAlign: 'right',
   novalidate: false,
@@ -72,6 +72,7 @@ const props = withDefaults(defineProps<Props>(), {
   name: '',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UForm', rawProps);
 defineSlots<Slots>();
 const formEl = ref<HTMLFormElement | null>(null);
 

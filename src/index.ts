@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UForm } from './UForm.vue';
 export type {
   Emits as FormEmits,

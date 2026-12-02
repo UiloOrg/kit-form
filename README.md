@@ -284,8 +284,8 @@ const reset = (): void => {
 | `labelWidth?`    | `string \| number`  | `—`       | Label width for the left layout (numbers are px). |
 | `labelAlign?`    | `FormLabelAlign`    | `'right'` | Label alignment.                                  |
 | `novalidate?`    | `boolean`           | `false`   | Whether to disable native validation.             |
-| `autocomplete?`  | `string`            | `—`       | Native autocomplete.                              |
-| `name?`          | `string`            | `—`       | Native name.                                      |
+| `autocomplete?`  | `string`            | `''`      | Native autocomplete.                              |
+| `name?`          | `string`            | `''`      | Native name.                                      |
 
 ### Events
 

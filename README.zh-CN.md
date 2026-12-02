@@ -274,8 +274,8 @@ const reset = (): void => {
 | `labelWidth?`    | `string \| number`  | `—`       | 左右布局时的标签宽度（数字按 px）。 |
 | `labelAlign?`    | `FormLabelAlign`    | `'right'` | 标签对齐方式。                      |
 | `novalidate?`    | `boolean`           | `false`   | 是否关闭浏览器原生校验。            |
-| `autocomplete?`  | `string`            | `—`       | 原生 autocomplete。                 |
-| `name?`          | `string`            | `—`       | 原生 name。                         |
+| `autocomplete?`  | `string`            | `''`      | 原生 autocomplete。                 |
+| `name?`          | `string`            | `''`      | 原生 name。                         |
 
 ### 事件
 
