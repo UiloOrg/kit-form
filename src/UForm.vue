@@ -93,7 +93,9 @@ const style = computed(() =>
     ? undefined
     : {
         '--uilo-form-label-width':
-          typeof props.labelWidth === 'number' ? `${props.labelWidth}px` : props.labelWidth,
+          typeof props.labelWidth === 'number'
+            ? `calc(${props.labelWidth} * var(--uilo-unit))`
+            : props.labelWidth,
       },
 );
 

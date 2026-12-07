@@ -26,7 +26,9 @@ describe('UForm', () => {
     const field = wrapper.find('.u-form-field');
     expect(field.classes()).toContain('u-form-field--left');
     expect(field.classes()).toContain('u-form-field--label-right');
-    expect(wrapper.attributes('style')).toContain('--uilo-form-label-width: 120px');
+    expect(wrapper.attributes('style')).toContain(
+      '--uilo-form-label-width: calc(120 * var(--uilo-unit))',
+    );
   });
 
   it('行内布局使用内联字段', () => {
@@ -68,7 +70,9 @@ describe('UForm validation and reactivity', () => {
     expect(wrapper.find('.u-form-field').classes()).toContain('u-form-field--top');
     await wrapper.setProps({ labelPosition: 'left', labelWidth: 88 });
     expect(wrapper.find('.u-form-field').classes()).toContain('u-form-field--left');
-    expect(wrapper.attributes('style')).toContain('--uilo-form-label-width: 88px');
+    expect(wrapper.attributes('style')).toContain(
+      '--uilo-form-label-width: calc(88 * var(--uilo-unit))',
+    );
   });
 
   it('validate 返回原生校验结果', () => {
