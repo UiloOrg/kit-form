@@ -62,11 +62,13 @@ export interface Slots {
 
 <script setup lang="ts">
 import { FORM_CONTEXT_KEY, useComponentProps } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed, provide, ref } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
   labelPosition: 'top',
   labelAlign: 'right',
+  labelWidth: undefined,
   novalidate: false,
   autocomplete: '',
   name: '',
@@ -93,9 +95,7 @@ const style = computed(() =>
     ? undefined
     : {
         '--uilo-form-label-width':
-          typeof props.labelWidth === 'number'
-            ? `calc(${props.labelWidth} * var(--uilo-unit))`
-            : props.labelWidth,
+          typeof props.labelWidth === 'number' ? px(props.labelWidth) : props.labelWidth,
       },
 );
 
