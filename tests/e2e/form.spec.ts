@@ -38,3 +38,38 @@ test('form：全字段与三种布局', async ({ page }, testInfo) => {
 
   expect(errors).toEqual([]);
 });
+
+test('form：invalid、提交重置事件与实例方法/根元素', async ({ page }, testInfo) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/?demo=coverage');
+  await expect(page.locator('form.u-form')).toHaveCount(5);
+
+  const coverage = page.locator('[data-demo="coverage"]');
+  const events = coverage.locator('#form-coverage-events');
+  const input = coverage.locator('#form-coverage-input');
+  await coverage.locator('#form-coverage-native-submit').click();
+  await expect(events).toHaveText('invalid');
+  await captureStep(page, testInfo, '04-invalid', { selector: '[data-demo="coverage"]' });
+
+  await input.fill('abc');
+  await coverage.locator('#form-coverage-native-submit').click();
+  await expect(events).toHaveText('invalid,submit');
+  await coverage.locator('#form-coverage-native-reset').click();
+  await expect(events).toHaveText('invalid,submit,reset');
+  await expect(input).toHaveValue('');
+
+  await input.fill('xyz');
+  await coverage.locator('#form-coverage-submit').click();
+  await expect(events).toHaveText('invalid,submit,reset,submit');
+  await coverage.locator('#form-coverage-reset').click();
+  await expect(events).toHaveText('invalid,submit,reset,submit,reset');
+  await expect(input).toHaveValue('');
+  await coverage.locator('#form-coverage-root').click();
+  await expect(coverage.locator('#form-coverage-root-info')).toHaveText('FORM');
+  await captureStep(page, testInfo, '05-instance-methods', {
+    selector: '[data-demo="coverage"]',
+  });
+
+  expect(errors).toEqual([]);
+});

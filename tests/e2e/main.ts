@@ -5,6 +5,8 @@ import InlineLayoutDemo from '../../examples/InlineLayoutDemo.vue';
 import LeftLayoutDemo from '../../examples/LeftLayoutDemo.vue';
 import ValidationDemo from '../../examples/ValidationDemo.vue';
 
+import CoverageDemo from './CoverageDemo.vue';
+
 createApp({
   render: () =>
     h('div', { class: 'form-e2e' }, [
@@ -14,3 +16,12 @@ createApp({
       h('section', { 'data-demo': 'validation' }, [h(ValidationDemo)]),
     ]),
 }).mount('#app');
+
+if (new URLSearchParams(window.location.search).get('demo') === 'coverage') {
+  const coverage = document.createElement('div');
+  coverage.id = 'coverage';
+  document.body.appendChild(coverage);
+  createApp({
+    render: () => h('section', { 'data-demo': 'coverage' }, [h(CoverageDemo)]),
+  }).mount(coverage);
+}
