@@ -98,21 +98,5 @@
     "@uilo/kit-style": "^0.1.2",
     "@uilo/kit-tokens": "^0.1.4",
     "@uilo/kit-unit": "^0.1.2"
-  },
-  "uilo": {
-    "name": "UForm",
-    "since": "0.1.1",
-    "examplesOrder": [
-      "AllFieldsDemo",
-      "LeftLayoutDemo",
-      "InlineLayoutDemo",
-      "ValidationDemo"
-    ],
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
