@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-form/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Form container with unified field layout and native validation, submit, reset and invalid events.
 
 - Category: Form

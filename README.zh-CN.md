@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-form/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 表单容器：统一字段布局与标签位置，提供原生校验、提交、重置与 invalid 事件。
 
 - 分类：表单
