@@ -12,7 +12,6 @@
 表单容器：统一字段布局与标签位置，提供原生校验、提交、重置与 invalid 事件。
 
 - 分类：表单
-- 起始版本：0.1.1
 - 仓库：[UiloOrg/kit-form](https://github.com/UiloOrg/kit-form)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/form](https://uiloorg.github.io/kit/zh-CN/components/form)
 

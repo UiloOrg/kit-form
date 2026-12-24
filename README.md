@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-form/blob/main/README.zh
 Form container with unified field layout and native validation, submit, reset and invalid events.
 
 - Category: Form
-- Since: 0.1.1
 - Repository: [UiloOrg/kit-form](https://github.com/UiloOrg/kit-form)
 - Documentation: [uiloorg.github.io/kit/components/form](https://uiloorg.github.io/kit/components/form)
 

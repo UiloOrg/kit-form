@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-form",
-  "version": "0.2.2",
+  "version": "1.0.0",
   "description": "Uilo 表单容器 UForm：统一字段与上下/左右/行内布局",
   "type": "module",
   "main": "./dist/index.js",
@@ -43,20 +43,20 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
-    "@uilo/cli-press": "^0.5.1",
-    "@uilo/kit-button": "^0.2.2",
-    "@uilo/kit-checkbox": "^0.2.2",
-    "@uilo/kit-form-field": "^0.2.2",
-    "@uilo/kit-icon": "^0.2.2",
-    "@uilo/kit-input": "^0.2.2",
-    "@uilo/kit-input-number": "^0.2.2",
-    "@uilo/kit-radio-group": "^0.2.2",
-    "@uilo/kit-select": "^0.2.3",
-    "@uilo/kit-slider": "^0.2.2",
-    "@uilo/kit-switch": "^0.2.2",
-    "@uilo/kit-textarea": "^0.2.2",
-    "@uilo/kit-upload": "^0.2.2",
-    "@uilo/test-utils": "^0.1.2",
+    "@uilo/cli-press": "^1.0.0",
+    "@uilo/kit-button": "^1.0.0",
+    "@uilo/kit-checkbox": "^1.0.0",
+    "@uilo/kit-form-field": "^1.0.0",
+    "@uilo/kit-icon": "^1.0.0",
+    "@uilo/kit-input": "^1.0.0",
+    "@uilo/kit-input-number": "^1.0.0",
+    "@uilo/kit-radio-group": "^1.0.0",
+    "@uilo/kit-select": "^1.0.0",
+    "@uilo/kit-slider": "^1.0.0",
+    "@uilo/kit-switch": "^1.0.0",
+    "@uilo/kit-textarea": "^1.0.0",
+    "@uilo/kit-upload": "^1.0.0",
+    "@uilo/test-utils": "^1.0.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/browser": "2.1.9",
     "@vitest/coverage-v8": "^2.1.8",
@@ -75,9 +75,9 @@
     "vue": "3.5.13",
     "vue-tsc": "^2.2.0",
     "@uilo/cli-publish": "^0.1.2",
-    "@uilo/config": "^0.2.20",
-    "@uilo/cli-agents-md": "^0.4.3",
-    "@uilo/cli-ci": "^0.1.0"
+    "@uilo/config": "^1.0.0",
+    "@uilo/cli-agents-md": "^1.0.0",
+    "@uilo/cli-ci": "^1.0.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"
@@ -92,12 +92,13 @@
     "url": "https://github.com/UiloOrg/kit-form.git"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   },
   "dependencies": {
-    "@uilo/kit-config": "^0.1.4",
-    "@uilo/kit-style": "^0.1.2",
-    "@uilo/kit-tokens": "^0.1.4",
-    "@uilo/kit-unit": "^0.1.2"
-  }
+    "@uilo/kit-config": "^1.0.0",
+    "@uilo/kit-style": "^1.0.0",
+    "@uilo/kit-tokens": "^1.0.0",
+    "@uilo/kit-unit": "^1.0.0"
+  },
+  "license": "MIT"
 }
