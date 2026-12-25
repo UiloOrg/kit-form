@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-form",
   "version": "1.0.0",
-  "description": "Uilo 表单容器 UForm：统一字段与上下/左右/行内布局",
+  "description": "UForm form container: unified field state with vertical, horizontal and inline layouts",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

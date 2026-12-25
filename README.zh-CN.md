@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
-    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://uiloorg.github.io/kit/brand/uilo-kit-lockup-dark.svg" />
+    <img src="https://uiloorg.github.io/kit/brand/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
   </picture>
 </p>
 
@@ -304,3 +304,21 @@ const reset = (): void => {
 | 插槽      | 参数 | 说明       |
 | --------- | ---- | ---------- |
 | `default` | —    | 表单字段。 |
+
+### 类型定义
+
+#### `FormLabelPosition`
+
+表单标签位置：上下、左右、行内。
+
+```ts
+'top' | 'left' | 'inline';
+```
+
+#### `FormLabelAlign`
+
+表单标签对齐方式。
+
+```ts
+'left' | 'right';
+```
