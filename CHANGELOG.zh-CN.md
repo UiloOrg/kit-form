@@ -1,4 +1,6 @@
-## 0.2.0 (2026-12-09)
+## [1.0.1](https://github.com/UiloOrg/kit-form/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+## [1.0.0](https://github.com/UiloOrg/kit-form/compare/936219559874e04fe0665b710fad94d99ad0bf8b...v1.0.0) (2026-12-25)
 
 ### 新功能
 
@@ -6,7 +8,9 @@
 * **form:** 增加原生校验、重置与响应式布局上下文 ([32aa6ff](https://github.com/UiloOrg/kit-form/commit/32aa6ff1bddf2ab63d7a123127fe001a50cfa29a))
 * **form:** 完善 form 组件实现、示例与文档 ([bcf29ee](https://github.com/UiloOrg/kit-form/commit/bcf29ee72853bc03c8e56cd95a473b0c49e6bd80))
 * **form:** 暴露表单 root 与 submit/reset 方法 ([224ca4e](https://github.com/UiloOrg/kit-form/commit/224ca4ec9c9cde5ff211d2a833288f513b1489cd))
+* 接入 conventional-changelog 双语更新日志 ([6591961](https://github.com/UiloOrg/kit-form/commit/65919615fa8a0f27e02a8f92aeceb45d86145ce5))
 * 新增 UForm 表单容器与三种布局 ([9362195](https://github.com/UiloOrg/kit-form/commit/936219559874e04fe0665b710fad94d99ad0bf8b))
+* 适配响应式单位、移动端交互与品牌资源 ([3abf470](https://github.com/UiloOrg/kit-form/commit/3abf470965353d67744f20a8210de7188ee549ea))
 
 ### 缺陷修复
 

@@ -304,21 +304,3 @@ const reset = (): void => {
 | 插槽      | 参数 | 说明       |
 | --------- | ---- | ---------- |
 | `default` | —    | 表单字段。 |
-
-### 类型定义
-
-#### `FormLabelPosition`
-
-表单标签位置：上下、左右、行内。
-
-```ts
-'top' | 'left' | 'inline';
-```
-
-#### `FormLabelAlign`
-
-表单标签对齐方式。
-
-```ts
-'left' | 'right';
-```

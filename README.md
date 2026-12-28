@@ -314,17 +314,3 @@ const reset = (): void => {
 | Slot      | Payload | Description  |
 | --------- | ------- | ------------ |
 | `default` | —       | Form fields. |
-
-### Type definitions
-
-#### `FormLabelPosition`
-
-```ts
-'top' | 'left' | 'inline';
-```
-
-#### `FormLabelAlign`
-
-```ts
-'left' | 'right';
-```
