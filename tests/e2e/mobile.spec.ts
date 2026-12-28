@@ -24,10 +24,7 @@ test('移动端 · 布局：无横向溢出', async ({ page }, testInfo) => {
 });
 
 test('移动端 · 触控与输入字号：≥44px / ≥16px', async ({ page }, testInfo) => {
-  test.skip(
-    !hasTouchAudit('form') && !hasFontAudit('form'),
-    '该组件不包含可交互控件或输入',
-  );
+  test.skip(!hasTouchAudit('form') && !hasFontAudit('form'), '该组件不包含可交互控件或输入');
   await openMobilePage(expect, page);
   await checkTouchAndFont(expect, page, 'form');
   await captureFor(page, testInfo, '.u-form', '02-touch');
